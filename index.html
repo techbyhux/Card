@@ -501,8 +501,8 @@
     }
 
     /* Fixed design canvas, uniformly scaled to the available screen width. */
-    main { position: relative; width: min(100%, 540px); height: 660px; }
-    .shell { position: absolute; top: 0; left: 0; width: 540px; height: 660px; transform-origin: top left; }
+    main { isolation: isolate; position: relative; width: min(100%, 540px); height: 660px; }
+    .shell { z-index: 0; position: absolute; top: 0; left: 0; width: 540px; height: 660px; transform-origin: top left; }
     .card { width: 540px; height: 660px; grid-template: 660px / 540px; }
     .face { position: relative; width: 540px; height: 660px; padding: 28px; }
     h1 { font-size: 42px; }
@@ -524,12 +524,8 @@
     .contact-heading { min-height: 44px; }
     body { overflow-x: clip; }
 
-    /* Keep the icon on a stable layer, outside the rotating faces. */
+    /* Independent share layer: planar faces rotate in sync with the card. */
     body { padding: 12px 8px; grid-template-columns: minmax(0,1fr); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-    .shell > .share-icon { position: absolute; z-index: 10; top: 22px; right: 22px; width: 48px; height: 48px; padding: 0; display: grid; place-items: center; color: #39f4cd; background: #101d2a; border: 1px solid #344957; border-radius: 12px; }
-    .shell > .share-icon svg { width: 25px; height: 25px; display: block; pointer-events: none; }
-    .shell > .share-icon:hover { background: #203b40; }
-    .shell.is-flipping > .share-icon { visibility: hidden; pointer-events: none; }
     .face { font-size: 20px; line-height: 1.32; gap: 12px; padding: 26px; }
     .name { font-size: 34px; }
     .brand svg { width: 68px; }
@@ -548,19 +544,34 @@
     .contact-row a { padding: 2px 0; }
     .bank dl, .bank .btn { font-size: 18px; }
     .status, .contact-status, .bank-status { font-size: 15px; }
-    .card, .face, .shell > .share-icon { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+    .card, .face, .share-icon { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
     .card { touch-action: manipulation; }
     .face textarea, .face input, .face .bank dd, .face .contact-row a:not(.save-icon) { -webkit-user-select: text; user-select: text; }
     .face button, .face a { -webkit-tap-highlight-color: transparent; }
     .face svg { -webkit-user-drag: none; }
     @media (min-width: 600px) { body { padding: 24px 16px; } }
+
+    .share-layer { position: absolute; inset: 0 auto auto 0; width: 540px; height: 660px; z-index: 10; perspective: 1400px; transform-origin: top left; transform: scale(var(--card-scale, 1)); pointer-events: none; }
+    .share-face { position: absolute; inset: 0; pointer-events: none; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .55s cubic-bezier(.2, .7, .2, 1); }
+    .share-front { transform: rotateY(0deg); }
+    .share-back { transform: rotateY(-180deg); }
+    main.is-back .share-front { transform: rotateY(180deg); }
+    main.is-back .share-back { transform: rotateY(0deg); }
+    .share-face .share-icon { position: absolute; top: 22px; right: 22px; width: 48px; height: 48px; padding: 0; display: grid; place-items: center; color: #39f4cd; background: #101d2a; border: 1px solid #344957; border-radius: 12px; pointer-events: auto; }
+    .share-face .share-icon svg { width: 25px; height: 25px; display: block; pointer-events: none; }
+    .share-face[inert] .share-icon, main.is-flipping .share-icon { pointer-events: none; }
+    .share-face .share-icon:hover { background: #203b40; }
+    @media (prefers-reduced-motion: reduce) { .share-face { transition: none; } }
   </style>
 </head>
 
 <body>
   <main>
+    <div class="share-layer">
+      <div class="share-face share-front"><button type="button" class="share share-icon" aria-label="Share business card" title="Share business card"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4m-6.6 7 6.6 4"/></svg></button></div>
+      <div class="share-face share-back" inert aria-hidden="true"><button type="button" class="share share-icon" aria-label="Share business card" title="Share business card"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4m-6.6 7 6.6 4"/></svg></button></div>
+    </div>
     <div class="shell">
-      <button type="button" class="share share-icon" aria-label="Share business card" title="Share business card"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4m-6.6 7 6.6 4"/></svg></button>
       <div class="card" id="card">
         <section class="face front" id="front" aria-label="Front of business card">
           
@@ -653,6 +664,7 @@
     const shell = document.querySelector('.shell');
     function fitCard() {
       const scale = Math.min(1, stage.clientWidth / 540);
+      stage.style.setProperty("--card-scale", scale);
       shell.style.transform = `scale(${scale})`;
       stage.style.height = `${660 * scale}px`;
     }
@@ -663,10 +675,10 @@
     const PAYMENT_URL = 'https://revolut.me/huxley_l';
     if (PAYMENT_URL) { const p = document.getElementById('payment'); p.href = PAYMENT_URL; p.textContent = 'Revolut'; }
     const card = document.getElementById('card'), front = document.getElementById('front'), back = document.getElementById('back'); let flipped = false, locked = false;
-    function flipCard() { if (locked) return; const old = flipped ? back : front; const focusInside = old.contains(document.activeElement); flipped = !flipped; card.classList.toggle('flipped', flipped); front.inert = flipped; back.inert = !flipped; front.setAttribute('aria-hidden', String(flipped)); back.setAttribute('aria-hidden', String(!flipped)); if (focusInside) (flipped ? back : front).querySelector('.flip-hint').focus({ preventScroll: true }); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { locked = true; card.classList.add('flipping'); shell.classList.add('is-flipping'); setTimeout(() => { locked = false; card.classList.remove('flipping'); shell.classList.remove('is-flipping'); }, 560); } }
+    function flipCard() { if (locked) return; const old = flipped ? back : front; const focusInside = old.contains(document.activeElement); flipped = !flipped; card.classList.toggle('flipped', flipped); stage.classList.toggle('is-back', flipped); for (const layer of stage.querySelectorAll('.share-face')) { const inactive = layer.classList.contains('share-back') !== flipped; layer.inert = inactive; layer.setAttribute('aria-hidden', String(inactive)); } front.inert = flipped; back.inert = !flipped; front.setAttribute('aria-hidden', String(flipped)); back.setAttribute('aria-hidden', String(!flipped)); if (focusInside) (flipped ? back : front).querySelector('.flip-hint').focus({ preventScroll: true }); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { locked = true; card.classList.add('flipping'); stage.classList.add('is-flipping'); setTimeout(() => { locked = false; card.classList.remove('flipping'); stage.classList.remove('is-flipping'); }, 560); } }
     front.setAttribute('aria-hidden', 'false'); back.setAttribute('aria-hidden', 'true');
     for (const face of [front, back]) { face.querySelector('.flip-hint').addEventListener('click', flipCard); face.addEventListener('click', e => { if (e.target.closest('a,button,input,select,textarea,label,details,.bank,.message-box,.contact-row')) return; if (window.getSelection()?.toString()) return; const near = [...face.querySelectorAll('a,button,.message-box')].some(el => { const r = el.getBoundingClientRect(); return e.clientX >= r.left - 14 && e.clientX <= r.right + 14 && e.clientY >= r.top - 14 && e.clientY <= r.bottom + 14; }); if (!near) flipCard(); }); const status = document.createElement('p'); status.className = 'status'; status.setAttribute('aria-live', 'polite'); face.querySelector('.flip-hint').before(status); }
-    document.querySelector('.share-icon').addEventListener('click', async () => { const status = (flipped ? back : front).querySelector('.status'); if (location.protocol === 'file:') { status.textContent = 'Publish the card online before sharing its link.'; return; } const url = document.querySelector('meta[property="og:url"]').content; const fullText = 'View my business card:\n' + url + '\n\nPhone: +44 7864 139336\nEmail: techbyhux@gmail.com'; try { if (navigator.share) { await navigator.share({ text: fullText }); } else if (navigator.clipboard) { await navigator.clipboard.writeText(fullText); status.textContent = 'Card and contact details copied.'; } else { location.href = 'https://wa.me/?text=' + encodeURIComponent(fullText); } } catch (e) { if (e.name !== 'AbortError') { try { await navigator.clipboard.writeText(fullText); status.textContent = 'Card and contact details copied.'; } catch { status.textContent = 'Unable to share. Copy the address and contact details manually.'; } } } });
+    for (const shareIcon of document.querySelectorAll('.share-icon')) shareIcon.addEventListener('click', async () => { const status = (flipped ? back : front).querySelector('.status'); if (location.protocol === 'file:') { status.textContent = 'Publish the card online before sharing its link.'; return; } const url = document.querySelector('meta[property="og:url"]').content; const fullText = 'View my business card:\n' + url + '\n\nPhone: +44 7864 139336\nEmail: techbyhux@gmail.com'; try { if (navigator.share) { await navigator.share({ text: fullText }); } else if (navigator.clipboard) { await navigator.clipboard.writeText(fullText); status.textContent = 'Card and contact details copied.'; } else { location.href = 'https://wa.me/?text=' + encodeURIComponent(fullText); } } catch (e) { if (e.name !== 'AbortError') { try { await navigator.clipboard.writeText(fullText); status.textContent = 'Card and contact details copied.'; } catch { status.textContent = 'Unable to share. Copy the address and contact details manually.'; } } } });
     document.getElementById('copy-bank').addEventListener('click', async () => { const status = document.querySelector('.bank-status'); try { await navigator.clipboard.writeText('Beneficiary: Huxley Lewis\nSort code: 23-01-20\nAccount number: 90115732'); status.textContent = 'Bank details copied.'; } catch { status.textContent = 'Select and copy the details above.'; } });
 
     const bankToggle = document.getElementById('bank-toggle'), bankPanel = document.getElementById('bank-panel'); bankToggle.addEventListener('click', () => { const open = bankToggle.getAttribute('aria-expanded') === 'true'; bankToggle.setAttribute('aria-expanded', String(!open)); bankPanel.classList.toggle('hidden', open); });
