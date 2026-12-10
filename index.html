@@ -10,7 +10,7 @@
   <meta property="og:title" content="Tech by Hux | Freelance Tech Handyman">
   <meta property="og:description" content="Automate the tedious. Simplify the complex. Here's a link to my card for more info.">
   <meta property="og:url" content="https://techbyhux.github.io/Card/">
-  <meta property="og:image" content="https://techbyhux.github.io/Card/preview.jpg">
+  <meta property="og:image" content="https://techbyhux.github.io/Card/preview-v5.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
@@ -470,16 +470,7 @@
     .message-box textarea {
       min-height: 72px
     }
-
-    .front .actions:has(.share) {
-      grid-template-columns: 1fr 1fr
-    }
-
-    .front .actions .share {
-      grid-column: auto
-    }
-
-    .back {
+.back {
       gap: 12px
     }
 
@@ -508,8 +499,7 @@
     h1 { font-size: 42px; }
     .brand { padding-right: 52px; }
     .back > .eyebrow { padding-right: 52px; min-height: 26px; }
-    .face .share-icon { position: absolute; top: 22px; right: 22px; width: 44px; height: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; color: #39f4cd; background: transparent; }
-    .share-icon:hover { background: #203b40; }
+    .card-export-control:hover { background: #203b40; }
     .front .actions { grid-template-columns: 1fr; }
     .message-box textarea { resize: none; height: 76px; }
     .payment-section { position: relative; }
@@ -544,7 +534,7 @@
     .contact-row a { padding: 2px 0; }
     .bank dl, .bank .btn { font-size: 18px; }
     .status, .contact-status, .bank-status { font-size: 15px; }
-    .card, .face, .share-icon { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+    .card, .face, .card-export-control { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
     .card { touch-action: manipulation; }
     .face textarea, .face input, .face .bank dd, .face .contact-row a:not(.save-icon) { -webkit-user-select: text; user-select: text; }
     .face button, .face a { -webkit-tap-highlight-color: transparent; }
@@ -552,14 +542,14 @@
     @media (min-width: 600px) { body { padding: 24px 16px; } }
 
     .brand { padding-right: 0; }
-    .brand .share-icon { align-self: flex-start; }
+    .brand .card-export-control { align-self: flex-start; }
     .brand > div { flex: 1; min-width: 0; }
     .back-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .back-header .eyebrow { flex: 1; }
-    .face .share-icon { position: static; flex: 0 0 44px; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; color: #39f4cd; border: 1px solid #344957; background: transparent; }
-    .face .share-icon svg { width: 21px; height: 21px; display: block; pointer-events: none; }
+    .face .card-export-control { position: static; flex: 0 0 44px; width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; color: #39f4cd; border: 1px solid #344957; background: #101d2a; }
+    .face .card-export-control svg { width: 21px; height: 21px; display: block; pointer-events: none; }
     .back-header { height: 26px; flex-shrink: 0; }
-    .back-header .share-icon { align-self: flex-start; }
+    .back-header .card-export-control { align-self: flex-start; }
     .back h2 { padding-right: 50px; }
 
   </style>
@@ -580,7 +570,7 @@
               <div class="name">Tech by Hux</div>
               <div class="eyebrow">Freelance Tech Handyman</div>
             </div>
-            <button type="button" class="share share-icon" aria-label="Share business card" title="Share business card"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4m-6.6 7 6.6 4"/></svg></button>
+            <button type="button" class="card-export-control" aria-label="Share business card" title="Share business card"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#39f4cd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4m-6.6 7 6.6 4"/></svg></button>
           </div>
           <div class="rule"></div>
           <h1>Automate the tedious.<br>Simplify the complex.</h1>
@@ -615,7 +605,7 @@
         </section>
         <section class="face back" id="back" aria-label="Back of business card" inert>
           
-          <div class="back-header"><div class="eyebrow">Tech by Hux / Services</div><button type="button" class="share share-icon" aria-label="Share business card" title="Share business card"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4m-6.6 7 6.6 4"/></svg></button></div>
+          <div class="back-header"><div class="eyebrow">Tech by Hux / Services</div><button type="button" class="card-export-control" aria-label="Share business card" title="Share business card"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#39f4cd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4m-6.6 7 6.6 4"/></svg></button></div>
           <h2>What can I help with?</h2>
           <div class="services">
             <div><b>01</b><span>Workflow automation and time-saving tools</span></div>
@@ -675,7 +665,7 @@
     function flipCard() { if (locked) return; const old = flipped ? back : front; const focusInside = old.contains(document.activeElement); flipped = !flipped; card.classList.toggle('flipped', flipped); front.inert = flipped; back.inert = !flipped; front.setAttribute('aria-hidden', String(flipped)); back.setAttribute('aria-hidden', String(!flipped)); if (focusInside) (flipped ? back : front).querySelector('.flip-hint').focus({ preventScroll: true }); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { locked = true; card.classList.add('flipping'); stage.classList.add('is-flipping'); setTimeout(() => { locked = false; card.classList.remove('flipping'); stage.classList.remove('is-flipping'); }, 560); } }
     front.setAttribute('aria-hidden', 'false'); back.setAttribute('aria-hidden', 'true');
     for (const face of [front, back]) { face.querySelector('.flip-hint').addEventListener('click', flipCard); face.addEventListener('click', e => { if (e.target.closest('a,button,input,select,textarea,label,details,.bank,.message-box,.contact-row')) return; if (window.getSelection()?.toString()) return; const near = [...face.querySelectorAll('a,button,.message-box')].some(el => { const r = el.getBoundingClientRect(); return e.clientX >= r.left - 14 && e.clientX <= r.right + 14 && e.clientY >= r.top - 14 && e.clientY <= r.bottom + 14; }); if (!near) flipCard(); }); const status = document.createElement('p'); status.className = 'status'; status.setAttribute('aria-live', 'polite'); face.querySelector('.flip-hint').before(status); }
-    for (const shareIcon of document.querySelectorAll('.share-icon')) shareIcon.addEventListener('click', async () => { const status = (flipped ? back : front).querySelector('.status'); if (location.protocol === 'file:') { status.textContent = 'Publish the card online before sharing its link.'; return; } const url = document.querySelector('meta[property="og:url"]').content; const fullText = 'View my business card:\n' + url + '\n\nPhone: +44 7864 139336\nEmail: techbyhux@gmail.com'; try { if (navigator.share) { await navigator.share({ text: fullText }); } else if (navigator.clipboard) { await navigator.clipboard.writeText(fullText); status.textContent = 'Card and contact details copied.'; } else { location.href = 'https://wa.me/?text=' + encodeURIComponent(fullText); } } catch (e) { if (e.name !== 'AbortError') { try { await navigator.clipboard.writeText(fullText); status.textContent = 'Card and contact details copied.'; } catch { status.textContent = 'Unable to share. Copy the address and contact details manually.'; } } } });
+    for (const shareIcon of document.querySelectorAll('.card-export-control')) shareIcon.addEventListener('click', async () => { const status = (flipped ? back : front).querySelector('.status'); if (location.protocol === 'file:') { status.textContent = 'Publish the card online before sharing its link.'; return; } const url = document.querySelector('meta[property="og:url"]').content; const fullText = 'View my business card:\n' + url + '\n\nPhone: +44 7864 139336\nEmail: techbyhux@gmail.com'; try { if (navigator.share) { await navigator.share({ text: fullText }); } else if (navigator.clipboard) { await navigator.clipboard.writeText(fullText); status.textContent = 'Card and contact details copied.'; } else { location.href = 'https://wa.me/?text=' + encodeURIComponent(fullText); } } catch (e) { if (e.name !== 'AbortError') { try { await navigator.clipboard.writeText(fullText); status.textContent = 'Card and contact details copied.'; } catch { status.textContent = 'Unable to share. Copy the address and contact details manually.'; } } } });
     document.getElementById('copy-bank').addEventListener('click', async () => { const status = document.querySelector('.bank-status'); try { await navigator.clipboard.writeText('Beneficiary: Huxley Lewis\nSort code: 23-01-20\nAccount number: 90115732'); status.textContent = 'Bank details copied.'; } catch { status.textContent = 'Select and copy the details above.'; } });
 
     const bankToggle = document.getElementById('bank-toggle'), bankPanel = document.getElementById('bank-panel'); bankToggle.addEventListener('click', () => { const open = bankToggle.getAttribute('aria-expanded') === 'true'; bankToggle.setAttribute('aria-expanded', String(!open)); bankPanel.classList.toggle('hidden', open); });
